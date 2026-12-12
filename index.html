@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlpenDental - Ästhetische Zahnmedizin in München</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b'
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d4af37'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #047857 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    
+    <!-- Header -->
+    <header class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-emerald-800">
+                    Alpen<span class="text-gold-500">Dental</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#services" class="text-gray-700 hover:text-emerald-700 transition">Leistungen</a>
+                    <a href="#calculator" class="text-gray-700 hover:text-emerald-700 transition">Kostenrechner</a>
+                    <a href="#team" class="text-gray-700 hover:text-emerald-700 transition">Team</a>
+                    <a href="#testimonials" class="text-gray-700 hover:text-emerald-700 transition">Bewertungen</a>
+                </div>
+                <button onclick="openBookingModal()" class="bg-emerald-700 text-white px-6 py-2 rounded-full hover:bg-emerald-800 transition font-medium">
+                    Termin buchen
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-white to-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Ihr Lächeln verdient <span class="gradient-text">Perfektion</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    Premium-Zahnmedizin im Herzen Münchens. Ästhetische Behandlungen auf höchstem Niveau mit modernster Technologie und persönlicher Betreuung.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="openBookingModal()" class="bg-emerald-700 text-white px-8 py-4 rounded-full hover:bg-emerald-800 transition font-semibold text-lg shadow-lg hover:shadow-xl">
+                        Kostenlose Beratung
+                    </button>
+                    <a href="#services" class="border-2 border-emerald-700 text-emerald-700 px-8 py-4 rounded-full hover:bg-emerald-700 hover:text-white transition font-semibold text-lg">
+                        Unsere Leistungen
+                    </a>
+                </div>
+                <div class="mt-12 grid grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="text-4xl font-bold text-emerald-700">15+</div>
+                        <div class="text-gray-600">Jahre Erfahrung</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-emerald-700">5000+</div>
+                        <div class="text-gray-600">Zufriedene Patienten</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-emerald-700">4.9★</div>
+                        <div class="text-gray-600">Google Bewertung</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Unsere <span class="gradient-text">Leistungen</span></h2>
+                <p class="text-gray-600 text-lg">Hochwertige Zahnmedizin für Ihr perfektes Lächeln</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover-lift">
+                    <div class="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Zahnimplantate</h3>
+                    <p class="text-gray-600 mb-4">Feste, natürliche Zähne mit hochwertigen Titan-Implantaten. Langlebig und ästhetisch perfekt.</p>
+                    <div class="text-emerald-700 font-bold text-xl">ab 1.800€</div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover-lift">
+                    <div class="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Zahnaufhellung</h3>
+                    <p class="text-gray-600 mb-4">Professionelles Bleaching für ein strahlend weißes Lächeln. Sicher und effektiv.</p>
+                    <div class="text-emerald-700 font-bold text-xl">ab 450€</div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover-lift">
+                    <div class="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Veneers</h3>
+                    <p class="text-gray-600 mb-4">Dünne Keramikschalen für perfekte Zahnästhetik. Hollywood-Smile garantiert.</p>
+                    <div class="text-emerald-700 font-bold text-xl">ab 950€</div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover-lift">
+                    <div class="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Zahnregulierung</h3>
+                    <p class="text-gray-600 mb-4">Unsichtbare Zahnspangen und Invisalign für Erwachsene. Diskret und effektiv.</p>
+                    <div class="text-emerald-700 font-bold text-xl">ab 3.500€</div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover-lift">
+                    <div class="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Wurzelbehandlung</h3>
+                    <p class="text-gray-600 mb-4">Schmerzfreie Behandlung mit modernster Mikroskop-Technologie. Zahnerhalt steht an erster Stelle.</p>
+                    <div class="text-emerald-700 font-bold text-xl">ab 400€</div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover-lift">
+                    <div class="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Prophylaxe</h3>
+                    <p class="text-gray-600 mb-4">Professionelle Zahnreinigung und Vorsorge für gesunde Zähne ein Leben lang.</p>
+                    <div class="text-emerald-700 font-bold text-xl">ab 120€</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="py-20 bg-gradient-to-br from-emerald-800 to-emerald-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4">Kosten<span class="text-gold-400">rechner</span></h2>
+                    <p class="text-emerald-100 text-lg">Berechnen Sie schnell und einfach Ihre Behandlungskosten</p>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-2xl">
+                    <div class="space-y-6">
+                        <!-- Treatment Selection -->
+                        <div>
+                            <label class="block text-gray-800 font-semibold mb-2">Behandlung wählen:</label>
+                            <select id="treatment" onchange="calculateCost()" class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-emerald-700 focus:outline-none text-gray-800">
+                                <option value="0">Bitte wählen...</option>
+                                <option value="1800">Zahnimplantat (1.800€ pro Stück)</option>
+                                <option value="450">Zahnaufhellung (450€)</option>
+                                <option value="950">Veneers (950€ pro Zahn)</option>
+                                <option value="3500">Zahnregulierung (3.500€)</option>
+                                <option value="400">Wurzelbehandlung (400€)</option>
+                                <option value="120">Prophylaxe (120€)</option>
+                            </select>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div>
+                            <label class="block text-gray-800 font-semibold mb-2">Anzahl:</label>
+                            <input type="number" id="quantity" value="1" min="1" onchange="calculateCost()" class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-emerald-700 focus:outline-none text-gray-800">
+                        </div>
+
+                        <!-- Additional Options -->
+                        <div class="space-y-3">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="anesthesia" onchange="calculateCost()" class="w-5 h-5 text-emerald-700 rounded focus:ring-emerald-700">
+                                <span class="ml-3 text-gray-800">Dämmerschlaf (+250€)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="premium" onchange="calculateCost()" class="w-5 h-5 text-emerald-700 rounded focus:ring-emerald-700">
+                                <span class="ml-3 text-gray-800">Premium-Materialien (+30%)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="emergency" onchange="calculateCost()" class="w-5 h-5 text-emerald-700 rounded focus:ring-emerald-700">
+                                <span class="ml-3 text-gray-800">Notfalltermin (+150€)</span>
+                            </label>
+                        </div>
+
+                        <!-- Result -->
+                        <div class="bg-gradient-to-r from-emerald-700 to-emerald-800 rounded-2xl p-6 text-center">
+                            <div class="text-emerald-100 mb-2">Geschätzte Gesamtkosten:</div>
+                            <div id="totalCost" class="text-5xl font-bold text-white">0€</div>
+                            <div class="text-emerald-200 text-sm mt-2">*Indikative Preise, genaue Kosten nach Beratung</div>
+                        </div>
+
+                        <button onclick="openBookingModal()" class="w-full bg-gold-500 text-emerald-900 py-4 rounded-full font-bold text-lg hover:bg-gold-400 transition">
+                            Termin für Beratung buchen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Unser <span class="gradient-text">Team</span></h2>
+                <p class="text-gray-600 text-lg">Erfahrene Spezialisten für Ihre Zahngesundheit</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Doctor 1 -->
+                <div class="text-center hover-lift">
+                    <div class="w-48 h-48 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-700 to-emerald-900 flex items-center justify-center text-white text-6xl font-bold">
+                        DM
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Dr. Markus Weber</h3>
+                    <p class="text-emerald-700 font-semibold mb-3">Praxisinhaber & Implantologe</p>
+                    <p class="text-gray-600">15 Jahre Erfahrung in der ästhetischen Zahnmedizin. Spezialist für komplexe Implantationen.</p>
+                </div>
+
+                <!-- Doctor 2 -->
+                <div class="text-center hover-lift">
+                    <div class="w-48 h-48 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-700 to-emerald-900 flex items-center justify-center text-white text-6xl font-bold">
+                        AS
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Dr. Anna Schmidt</h3>
+                    <p class="text-emerald-700 font-semibold mb-3">Ästhetische Zahnmedizin</p>
+                    <p class="text-gray-600">Expertin für Veneers und Zahnaufhellung. Internationale Fortbildungen in Hollywood-Smile-Techniken.</p>
+                </div>
+
+                <!-- Doctor 3 -->
+                <div class="text-center hover-lift">
+                    <div class="w-48 h-48 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-700 to-emerald-900 flex items-center justify-center text-white text-6xl font-bold">
+                        TK
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Dr. Thomas Klein</h3>
+                    <p class="text-emerald-700 font-semibold mb-3">Kieferorthopädie</p>
+                    <p class="text-gray-600">Spezialist für unsichtbare Zahnregulierung und Invisalign. Zertifizierter Diamond Provider.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Was unsere <span class="gradient-text">Patienten sagen</span></h2>
+                <p class="text-gray-600 text-lg">Echte Bewertungen von zufriedenen Patienten</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover-lift">
+                    <div class="flex text-gold-500 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "Absolut professionelle Behandlung! Mein neues Lächeln hat mein Selbstbewusstsein komplett verändert. Das Team ist herzlich und kompetent."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-emerald-700 rounded-full flex items-center justify-center text-white font-bold">
+                            SM
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold">Sabine Müller</div>
+                            <div class="text-gray-500 text-sm">Veneers Patientin</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover-lift">
+                    <div class="flex text-gold-500 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "Nach Jahren der Zahnarztangst endlich eine Praxis, die mich abholt. Schmerzfreie Implantation, tolle Betreuung. Absolute Empfehlung!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-emerald-700 rounded-full flex items-center justify-center text-white font-bold">
+                            KF
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold">Klaus Fischer</div>
+                            <div class="text-gray-500 text-sm">Implantat Patient</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover-lift">
+                    <div class="flex text-gold-500 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "Die Invisalign-Behandlung war perfekt organisiert. Diskret, effektiv und das Ergebnis übertrifft meine Erwartungen. Vielen Dank!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-emerald-700 rounded-full flex items-center justify-center text-white font-bold">
+                            LW
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold">Lisa Wagner</div>
+                            <div class="text-gray-500 text-sm">Invisalign Patientin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">Alpen<span class="text-gold-400">Dental</span></div>
+                    <p class="text-emerald-200">Premium Zahnmedizin in München</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Kontakt</h4>
+                    <p class="text-emerald-200 mb-2">Maximilianstraße 42</p>
+                    <p class="text-emerald-200 mb-2">80539 München</p>
+                    <p class="text-emerald-200 mb-2">+49 89 1234567</p>
+                    <p class="text-emerald-200">info@alpendental.de</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Öffnungszeiten</h4>
+                    <p class="text-emerald-200 mb-2">Mo-Fr: 8:00 - 19:00</p>
+                    <p class="text-emerald-200 mb-2">Sa: 9:00 - 14:00</p>
+                    <p class="text-emerald-200">So: Geschlossen</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Rechtliches</h4>
+                    <a href="#impressum" class="block text-emerald-200 hover:text-gold-400 transition mb-2">Impressum</a>
+                    <a href="#datenschutz" class="block text-emerald-200 hover:text-gold-400 transition mb-2">Datenschutz</a>
+                    <a href="#agb" class="block text-emerald-200 hover:text-gold-400 transition">AGB</a>
+                </div>
+            </div>
+            <div class="border-t border-emerald-800 pt-8 text-center text-emerald-200">
+                <p>&copy; 2026 AlpenDental. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 slide-up">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Termin buchen</h3>
+                <button onclick="closeBookingModal()" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Name</label>
+                    <input type="text" required class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-emerald-700 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">E-Mail</label>
+                    <input type="email" required class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-emerald-700 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Telefon</label>
+                    <input type="tel" required class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-emerald-700 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Behandlung</label>
+                    <select class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-emerald-700 focus:outline-none">
+                        <option>Beratungsgespräch</option>
+                        <option>Zahnimplantate</option>
+                        <option>Zahnaufhellung</option>
+                        <option>Veneers</option>
+                        <option>Zahnregulierung</option>
+                        <option>Wurzelbehandlung</option>
+                        <option>Prophylaxe</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Nachricht</label>
+                    <textarea rows="3" class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-emerald-700 focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-emerald-700 text-white py-3 rounded-full font-semibold hover:bg-emerald-800 transition">
+                    Termin anfragen
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cookie Banner -->
+    <div id="cookieBanner" class="fixed bottom-0 left-0 right-0 bg-white shadow-2xl p-6 z-40 slide-up">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex-1">
+                    <h4 class="font-bold mb-2">Cookies & Datenschutz</h4>
+                    <p class="text-gray-600 text-sm">
+                        Wir verwenden Cookies, um Ihnen die bestmögliche Erfahrung auf unserer Website zu bieten. 
+                        Weitere Informationen finden Sie in unserer <a href="#datenschutz" class="text-emerald-700 underline">Datenschutzerklärung</a>.
+                    </p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="acceptCookies()" class="bg-emerald-700 text-white px-6 py-2 rounded-full hover:bg-emerald-800 transition font-medium">
+                        Akzeptieren
+                    </button>
+                    <button onclick="declineCookies()" class="border-2 border-gray-300 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-100 transition font-medium">
+                        Nur notwendige
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Calculator Logic
+        function calculateCost() {
+            const treatment = parseFloat(document.getElementById('treatment').value);
+            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+            const anesthesia = document.getElementById('anesthesia').checked ? 250 : 0;
+            const premium = document.getElementById('premium').checked;
+            const emergency = document.getElementById('emergency').checked ? 150 : 0;
+
+            let total = treatment * quantity;
+            
+            if (premium) {
+                total *= 1.3;
+            }
+            
+            total += anesthesia + emergency;
+            
+            document.getElementById('totalCost').textContent = Math.round(total).toLocaleString('de-DE') + '€';
+        }
+
+        // Modal Functions
+        function openBookingModal() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.getElementById('bookingModal').classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.getElementById('bookingModal').classList.remove('flex');
+        }
+
+        // Cookie Functions
+        function acceptCookies() {
+            document.getElementById('cookieBanner').style.display = 'none';
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        function declineCookies() {
+            document.getElementById('cookieBanner').style.display = 'none';
+            localStorage.setItem('cookiesAccepted', 'essential');
+        }
+
+        // Check if cookies already accepted
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('cookiesAccepted')) {
+                document.getElementById('cookieBanner').style.display = 'none';
+            }
+        });
+
+        // Close modal on outside click
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+    </script>
+</body>
+</html>
